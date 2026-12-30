@@ -40,9 +40,9 @@ a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
 .corner button{pointer-events:auto;font:600 16px/1 'Work Sans',sans-serif;white-space:nowrap;padding:16px 24px 20px;text-shadow:0 0 8px #000a,0 1px 2px #0009}
 .corner button:hover,.corner button:focus-visible{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .corner button:focus-visible{outline-offset:-8px}
-#list{margin-left:auto}
 #menu{position:fixed;left:24px;bottom:52px;z-index:3;display:grid;justify-items:start;gap:2px;background:#0a0d18;padding:14px 20px 16px}
 #menu button{font:400 26px/1.35 Anton,Impact,sans-serif}
+#menu p{margin:10px 0 0;max-width:24em;font-size:12px;line-height:1.45;color:#aab0c4}
 #menu button:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 body.wait,body.shut{overflow:hidden}
 #load{position:fixed;inset:0;z-index:6;background:#05070dd9;display:grid;place-content:center;justify-items:center;gap:20px;transition:opacity .8s}
@@ -164,19 +164,6 @@ button.chart:not(:disabled):hover{transform:translateY(-4px)}
 .heap button{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;background:#fff;padding:14px 14px 44px;box-shadow:0 12px 26px color-mix(in srgb,var(--shade) 58%,transparent);transition:transform .45s cubic-bezier(.3,.8,.3,1)}
 .heap img{display:block;max-width:min(560px,74vw);max-height:56vh}
 
-/* list view */
-#flat{display:none;padding:9vh 6vw 14vh;max-width:1500px;margin:auto}
-#flat h1{font:400 clamp(80px,16vw,220px)/.95 Anton,Impact,sans-serif;margin:0 0 .15em}
-#flat>p{max-width:36em;font-size:21px}
-#flat h2{font:400 clamp(40px,6vw,76px)/1 Anton,Impact,sans-serif;margin:1.4em 0 .4em}
-#flat .g{display:flex;flex-wrap:wrap;gap:34px 30px;align-items:flex-end}
-#flat .g button{text-align:left;font-weight:600}
-#flat .g button:hover span{text-decoration:underline;text-underline-offset:5px}
-#flat canvas{display:block;max-height:min(300px,60vw);max-width:100%;width:auto;height:auto;margin-bottom:12px}
-body.flat{background:#2a4279}body.flat #flat{display:block}
-#flat h1{display:flex;margin-left:-4vw;height:min(46vw,420px)}
-#flat h1 canvas{height:100%;max-height:none;max-width:none;margin:0 -7.6vw 0 0}@media(min-width:914px){#flat h1 canvas{margin-right:-70px}}
-body.flat #gl,body.flat #film,body.flat #dark,body.flat #air,body.flat #track,body.flat #hint,body.flat #skip,body.flat #rooms,body.flat #menu,body.flat #bye{display:none}
 @media(max-width:800px){
  #bye{right:6vw;bottom:80px}#letter .foot{flex-direction:row-reverse}#letter .hole{border-width:14px 18px 18px 0}#note{margin:0 -1px 0 0;padding:28px 8px 0 20px}#letter .to{font-size:17px}
  #page{display:block}
@@ -194,7 +181,7 @@ body.flat #gl,body.flat #film,body.flat #dark,body.flat #air,body.flat #track,bo
 </head>
 <body class="wait">
 <div id="load" role="status" aria-label="Loading"><p>loading</p><i id="bar"></i></div>
-<canvas id="gl" role="img" aria-label="Tej's portfolio as a hallway of rooms. Scroll to walk through, or use list view."></canvas>
+<canvas id="gl" role="img" aria-label="Tej's portfolio as a hallway of rooms. Scroll to walk through."></canvas>
 <div id="air"></div>
 <div id="dark"></div>
 <div id="film" aria-hidden="true" style="background:url(intro/first.webp) center/cover"></div>
@@ -205,9 +192,9 @@ body.flat #gl,body.flat #film,body.flat #dark,body.flat #air,body.flat #track,bo
 <label class="sr" for="say">Your message</label><textarea id="say" placeholder="write me something"></textarea></div>
 <div class="foot"><div class="hole"><button id="send"><i id="slot"></i>Send</button></div><p id="note" role="status"></p></div>
 <div class="done"><h2>ALMOST SENT</h2><p>Your email app should be open with your message in it. Hit send there and I'll get it.</p><a id="gmail" target="_blank" rel="noopener">use Gmail instead</a><button type="button" id="again">write another</button></div></form></div>
-<nav class="corner" aria-label="Site"><button id="skip">skip intro</button><button id="rooms" aria-expanded="false" hidden>rooms</button><button id="list">list view</button></nav>
+<nav class="corner" aria-label="Site"><button id="skip">skip intro</button><button id="rooms" aria-expanded="false" hidden>rooms</button></nav>
 <div id="menu" hidden></div>
-<main id="flat"></main>
+
 <div id="page" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden></div>
 <noscript><p style="position:fixed;inset:auto 0 0;padding:20px;z-index:9">This site needs JavaScript. You can reach Tej at yuvatej2808@gmail.com.</p></noscript>
 <script type="module">
@@ -232,7 +219,8 @@ const rooms=[
   {look:'screen',pic:'mc',title:'TaskCraft',name:'Minecraft todo list',open:'site',text:['A todo list that lives in a Minecraft chest. New stuff gets made at the crafting table.','There\u2019s a jukebox too, obviously.'],link:['Open TaskCraft','https://tejlovesyou.netlify.app/']},
   {look:'screen',pic:'movie',title:'Movie finder',name:'Movie finder',open:'site',text:['What\u2019s trending, what it\u2019s rated, and a search for everything else.'],link:['Look up a movie','https://yuvatej28.github.io/projects/movie/']},
   {look:'screen',pic:'speak',title:'Say a number',name:'Say a number',open:'site',text:['You guess a number out loud and it tells you higher or lower.','I\u2019d never touched speech recognition before, so I tried it. Took two hours.'],link:['Play it','https://yuvatej28.github.io/projects/speak/']},
-  {look:'screen',pic:'hang',title:'Hangman',name:'Hangman',open:'site',text:['Guess the word before the drawing\u2019s done.'],link:['Play it','https://yuvatej28.github.io/projects/hangman/']}]},
+  {look:'screen',pic:'hang',title:'Hangman',name:'Hangman',open:'site',text:['Guess the word before the drawing\u2019s done.'],link:['Play it','https://yuvatej28.github.io/projects/hangman/']},
+  {look:'screen',pic:'oldsite',title:'My old portfolio',name:'My old portfolio',open:'site',text:['The site before this one. More small projects live in there.'],link:['Visit the old one','https://yuvatej28.github.io/old/']}]},
  {name:'BADMINTON',wall:'#2b6850',ink:'#fff',floor:'gym',items:[
   {look:'photo',pic:'smash',title:'Aura',alt:'Tej in the air, mid smash',cap:'aura',open:'plain'},
   {look:'photo',pic:'ready',title:'Aura x2',alt:'Tej waiting for the serve',cap:'aura x2',open:'plain'},
@@ -240,7 +228,7 @@ const rooms=[
  {name:'PHOTOS',wall:'#bfc3c4',ink:'#16203f',floor:'#777d82',items:[
   {look:'print',pic:'royce',title:'UCLA, low sun',open:'bear',text:['The sun cut the lawn in half.','Click the bear.']},
   {look:'print',pic:'kite',title:'The Kite Runner',open:'loupe',text:['One book, and a lot of small things around it. Look close.']},
-  {look:'words',ink:'#7d1016',title:'What does it cost us to always be somewhere else?',big:'WHAT DOES IT COST US TO ALWAYS BE SOMEWHERE ELSE?',small:['These are my photos for AP Photo.','When you don\u2019t live in the moment,','everything fades away.'],open:'gone',head:'Hold still',bg:'#7a1a1c',ink:'#fff',text:['Move and it\u2019s gone. Stop for a second and it comes back.','These are my photos for AP Photo. Every one of them is about that.']},
+  {look:'words',tint:'#7d1016',title:'What does it cost us to always be somewhere else?',big:'WHAT DOES IT COST US TO ALWAYS BE SOMEWHERE ELSE?',small:['These are my photos for AP Photo.','When you don\u2019t live in the moment,','everything fades away.'],open:'gone',head:'Hold still',bg:'#7a1a1c',ink:'#fff',text:['Move and it\u2019s gone. Stop for a second and it comes back.','These are my photos for AP Photo. Every one of them is about that.']},
   {look:'hung',pic:'rush1',title:'Three drinks, one phone',open:'still',bg:'#7a1a1c',ink:'#fff'},
   {look:'hung',pic:'rush5',title:'The carousel is behind you',open:'still',bg:'#7a1a1c',ink:'#fff'},
   {look:'hung',pic:'rush3',title:'Blur on the bridge',open:'still',bg:'#7a1a1c',ink:'#fff'},
@@ -685,7 +673,7 @@ function make(d){ // returns the painted card and its size in the room
  else if(d.look==='print'||d.look==='hung'){const h=860,w=Math.round(h*(m?m.width/m.height:.75)),p=22,top=d.look==='hung'?54:0;L=sheet(w+p*2,h+p*2+top,g=>{g.fillStyle='#fbfbfa';g.fillRect(0,top,w+p*2,h+p*2);cover(g,m,p,p+top,w,h);if(top)for(const x of[w*.2,w*.8+p*2]){g.fillStyle='#d9b27c';g.fillRect(x-11,0,22,104);g.fillStyle='#a87f4a';g.fillRect(x-1.5,0,3,104);g.fillStyle='#8d959f';g.fillRect(x-14,44,28,12)}},SMALL);k=3}
  else if(d.look==='screen'){L=sheet(980,650+PLATE,g=>{g.fillStyle='#16181d';g.beginPath();g.roundRect(0,0,980,650,26);g.fill();cover(g,m,28,28,924,560);g.fillStyle='#4b515c';g.fillRect(430,612,120,8);plate(g,980,650,d.name)},SMALL);k=2.35*(650+PLATE)/650}
  else if(d.look==='sheet'){L=sheet(960,640,g=>{g.fillStyle='#fff';g.fillRect(0,0,960,640);cover(g,m,0,0,960,640);for(const[x,y]of[[22,22],[938,22],[22,618],[938,618]]){g.fillStyle='#c8202f';g.beginPath();g.arc(x,y,11,0,7);g.fill();g.fillStyle='#fff8';g.beginPath();g.arc(x-3,y-4,3.5,0,7);g.fill()}},SMALL);k=2.3}
- else if(d.look==='words'){const long=d.big.length>30;L=sheet(900,1080,g=>{g.fillStyle='#fdfdfb';g.fillRect(0,0,900,1080);g.fillStyle=d.ink||d.room.wall;g.textAlign='left';const s=long?132:196;g.font=`${s}px Anton, Impact`;let y=wrapText(g,d.big,56,s+36,800,s*1.1);y+=long?84:104;g.fillStyle='#16203f';const few=d.small.length<3;g.font=`600 ${few?58:42}px ${sans}`;if(few)y+=22;for(const t of d.small){g.fillText(t,58,y);y+=t?few?80:58:30}for(const x of[40,860]){g.fillStyle='#16203f';g.beginPath();g.arc(x,36,8,0,7);g.fill()}},SMALL);k=3.1}
+ else if(d.look==='words'){const long=d.big.length>30;L=sheet(900,1080,g=>{g.fillStyle='#fdfdfb';g.fillRect(0,0,900,1080);g.fillStyle=d.tint||d.room.wall;g.textAlign='left';const s=long?132:196;g.font=`${s}px Anton, Impact`;let y=wrapText(g,d.big,56,s+36,800,s*1.1);y+=long?84:104;g.fillStyle='#16203f';const few=d.small.length<3;g.font=`600 ${few?58:42}px ${sans}`;if(few)y+=22;for(const t of d.small){g.fillText(t,58,y);y+=t?few?80:58:30}for(const x of[40,860]){g.fillStyle='#16203f';g.beginPath();g.arc(x,36,8,0,7);g.fill()}},SMALL);k=3.1}
  else{const[w,h]=paperSize[d.paint];const e=d.name?PLATE:0;L=sheet(w,h+e,g=>{paints[d.paint](g);if(e)plate(g,w,h,d.name)},SMALL);k=(d.paint==='tape'?3.1:w>h?2.3:e?2.5:2.8)*(h+e)/h}
  L.redo();d.canvas=L.c;return{L,w:k*L.c.width/L.c.height,h:k};
 }
@@ -780,7 +768,7 @@ let ready=false;
 async function dress(){
  await Promise.all([Promise.all(Object.entries({...window.PICS,...window.MOREPICS}).map(async([k,s])=>{const m=new Image();m.src=s;try{await m.decode();PIC[k]=m}catch(e){}})),Promise.race([Promise.all(['100px Anton',"60px 'Reenie Beanie'","600 20px 'Work Sans'"].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,4000))]).catch(()=>{})]);
  window.PICS=null;if(!PIC.l_floor)return;
- letters.forEach(l=>l.userData.L.redo());build();listView();menuOf();size();await hatch();await hang();if(!dots)document.body.classList.add('plain');ready=true;
+ letters.forEach(l=>l.userData.L.redo());build();copies();menuOf();size();await hatch();await hang();if(!dots)document.body.classList.add('plain');ready=true;
  for(const t of[...tx_,...Object.values(lm)]){renderer.initTexture(t);await new Promise(r=>setTimeout(r))}
  renderer.compile(scene,cam);still=false;kick(1);
 }
@@ -840,7 +828,7 @@ function draw(){
  renderer.autoClear=true;cam.layers.set(0);renderer.render(scene,cam);
  if(dots&&dots.G.visible){const bg=scene.background;scene.background=null;renderer.autoClear=false;cam.layers.set(1);renderer.render(scene,cam);scene.background=bg;renderer.autoClear=true;cam.layers.set(0)}
 }
-const alive=()=>!!dots&&(!!mail.t||!calm&&quality===1&&sv>=FILM&&!mail.sent&&page.hidden&&!document.body.classList.contains('flat')); // a slow drift, only on computers that keep up
+const alive=()=>!!dots&&(!!mail.t||!calm&&quality===1&&sv>=FILM&&!mail.sent&&page.hidden); // a slow drift, only on computers that keep up
 const aimAt={x:0,y:0,tx:0,ty:0,t:-9,s:0};
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||sv<FILM)return;aimAt.x=aimAt.tx=e.clientX/innerWidth*2-1;aimAt.y=aimAt.ty=1-e.clientY/innerHeight*2;aimAt.t=performance.now()/1000-.6;aimAt.s=.6;kick()});
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||sv<FILM)return;aimAt.tx=e.clientX/innerWidth*2-1;aimAt.ty=1-e.clientY/innerHeight*2;aimAt.t=performance.now()/1000;kick()});
@@ -956,7 +944,7 @@ const frameAt=v=>clamp(v/FILM)*(FRAMES-1);
 // come to rest on a whole frame, so a paused picture is always crisp
 const target=()=>{const v=scrollY/innerHeight;return v<FILM?Math.round(frameAt(v))/(FRAMES-1)*FILM:v};
 let sv=target(),last=0,running=false,over=null;
-function kick(fresh){if(fresh===1)still=false;if(!running&&!document.body.classList.contains('flat')){running=true;last=0;requestAnimationFrame(frame)}}
+function kick(fresh){if(fresh===1)still=false;if(!running){running=true;last=0;requestAnimationFrame(frame)}}
 function frame(now){
  const dt=last?Math.min(.05,(now-last)/1000):.016;last=now;
  const goal=target();
@@ -967,7 +955,7 @@ function frame(now){
  if(sv!==target()||busy||alive())requestAnimationFrame(frame);
  else running=false;
 }
-letters.forEach(m=>m.visible=false); // the photo letters now only live in the list view
+letters.forEach(m=>m.visible=false); // the dots took over from these
 let still=false; // is the TEJ picture behind the glass already drawn?
 const inkFog=new THREE.Color(),mix=new THREE.Color();
 function pose(){
@@ -1026,22 +1014,13 @@ const jump=v=>{scrollTo(0,v*innerHeight);sv=v;kick(1)};
 $('skip').onclick=()=>jump(FILM+.05);
 const menu=$('menu');
 function showMenu(on){if(menu.hidden===!on)return;menu.hidden=!on;$('rooms').setAttribute('aria-expanded',on)}
-function menuOf(){menu.replaceChildren();for(const r of rooms){if(r.sub)continue;const b=el('button');b.textContent=r.name;b.onclick=()=>{showMenu(false);jump(HALL+(-2-(r.z-.6))/PER)};menu.append(b)}const b=el('button','','SAY HI');b.onclick=()=>{showMenu(false);jump(HALL+(-2-end)/PER+TAIL)};menu.append(b)}
+function menuOf(){menu.replaceChildren();for(const r of rooms){if(r.sub)continue;const b=el('button');b.textContent=r.name;b.onclick=()=>{showMenu(false);jump(HALL+(-2-(r.z-.6))/PER)};menu.append(b)}const b=el('button','','SAY HI');b.onclick=()=>{showMenu(false);jump(HALL+(-2-end)/PER+TAIL)};menu.append(b,el('p','','Brain shape: HuBMAP, CC BY 4.0, reshaped. Swab photo: Jeffrey Troutman, U.S. Navy. Bear photo: Lisa Hupp, U.S. Fish and Wildlife Service.'))}
 $('rooms').onclick=()=>showMenu(menu.hidden);
-const flat=$('flat');
-function listView(){
- const top=el('h1');top.setAttribute('aria-label','Tej');for(const l of letters)top.append(l.userData.L.c);
- flat.replaceChildren(top,el('p','','You are looking at Tej.'));
- for(const r of rooms){let g=el('div','g');flat.append(el('h2','',r.name),g);for(const d of r.items){if(d.look==='words'){if(d.ink){g=el('div','g');flat.append(el('p','ask',d.title),g)}continue}const b=el('button');d.canvas.setAttribute('aria-hidden','true');const s=el('span');s.textContent=d.title;b.append(d.canvas);d.name?b.setAttribute('aria-label',d.title):b.append(s);b.onclick=()=>openPage(d,(q=>[q.left,q.top,q.right,q.bottom])(b.getBoundingClientRect()));g.append(b)}}
- flat.append(el('h2','','SAY HI'),el('p','',`<a href="mailto:${MAIL}">${MAIL}</a><button class="copy">copy</button>`));
- flat.append(el('p','','<small>Brain shape from the HuBMAP 3D reference library, CC BY 4.0, reshaped. Swab kit photo by Jeffrey Troutman, U.S. Navy. Bear photo by Lisa Hupp, U.S. Fish and Wildlife Service. Both public domain.</small>'));
+function copies(){
  document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(MAIL);b.textContent='copied'}catch(e){b.textContent='press Ctrl+C';const s=getSelection(),q=document.createRange();q.selectNodeContents(b.previousElementSibling);s.removeAllRanges();s.addRange(q)}setTimeout(()=>b.textContent='copy',1800)});
 }
-function setFlat(on){closePage();showMenu(false);document.body.classList.toggle('flat',on);$('list').textContent=on?'3d view':'list view';scrollTo(0,0);sv=0;kick(1)}
-$('list').onclick=()=>setFlat(!document.body.classList.contains('flat'));
 
 size();
-if(calm){enter();setFlat(true)}
 </script>
 </body>
 </html>
