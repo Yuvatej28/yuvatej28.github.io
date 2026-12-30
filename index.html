@@ -26,8 +26,8 @@ history.scrollRestoration='manual';addEventListener('pageshow',()=>scrollTo(0,0)
 html,body{overflow-x:clip}
 body{margin:0;background:#0a0d18;color:#f5f6fa;font:18px/1.5 'Work Sans',system-ui,sans-serif}
 [hidden]{display:none!important}
-#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:pan-y}
-#film{background:url(intro/first.webp) center/cover;position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;overflow:hidden}
+#gl{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;display:block;touch-action:pan-y}
+#film{background:url(intro/first.webp) center/cover;position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;pointer-events:none;overflow:hidden}
 #film canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x,50%) 50%;visibility:hidden}
 #track{height:1800vh}
 @media (max-aspect-ratio:4/5) and (pointer:coarse){#film{background-image:url(intro/tall.webp)}}
@@ -165,17 +165,33 @@ button.chart:not(:disabled):hover{transform:translateY(-4px)}
 .heap button{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;background:#fff;padding:14px 14px 44px;box-shadow:0 12px 26px color-mix(in srgb,var(--shade) 58%,transparent);transition:transform .45s cubic-bezier(.3,.8,.3,1)}
 .heap img{display:block;max-width:min(560px,74vw);max-height:56vh}
 
-@media(max-width:800px){
+@media(max-width:800px) and (max-aspect-ratio:13/10){
  #bye{right:6vw;bottom:80px}#letter .foot{flex-direction:row-reverse}#letter .hole{border-width:14px 18px 18px 0}#note{margin:0 -1px 0 0;padding:28px 8px 0 20px}#letter .to{font-size:17px}
  #page{display:block}
  #stage{padding:70px 5vw 10px;min-height:0}
  #tale{padding:20px 6vw 60px}
- #stage canvas.toy,.wrap img,.hold img{max-height:62vh}
- #stage.tall{min-height:78vh}
+ #stage canvas.toy,.wrap img,.hold img{max-height:62vh;max-height:50svh}
+ #stage.tall{min-height:78vh;min-height:78svh}
  .donors{grid-template-columns:repeat(2,1fr);gap:10px}.chart{padding:9px 10px}.chart table{font-size:13px}.want{gap:14px}.want .chart{width:172px}
  #page.solo #stage{min-height:100vh;min-height:100svh}
- .heap{aspect-ratio:.84}.heap button{padding:10px 10px 34px}.heap img{max-width:70vw;max-height:min(46vh,82vw)}
- .tag{width:170px}.tag b{font-size:18px;padding:7px 0}.tag span{font-size:26px;padding:9px 8px 12px}
+ .heap{aspect-ratio:auto;height:min(56vh,104vw);height:min(56svh,104vw)}.heap button{padding:10px 10px 34px}.heap img{max-width:70vw;max-height:min(42vh,82vw);max-height:min(42svh,82vw)}
+ .tag{width:170px}.tag b{font-size:18px;padding:7px 0}.tag span{font-size:21px;padding:9px 4px 12px;white-space:nowrap}
+}
+@media (hover:none) and (pointer:coarse){
+ html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ #gl,#stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#stage .mine{-webkit-touch-callout:default}
+ :where(button,a,#page,#page *){touch-action:manipulation}
+ #air,#dark{bottom:auto;height:100vh;height:100lvh}
+ @media(max-width:800px) and (max-aspect-ratio:13/10){#stage{padding-top:80px}}
+ #page::after{content:'';position:absolute;top:0;left:0;width:1px;height:calc(100% + 1px);pointer-events:none}
+ #shutit{top:10px;right:10px;padding:12px 18px 14px;line-height:1.2;background:var(--plate);color:var(--on-plate);box-shadow:inset 0 -3px 0 var(--plate-edge),0 6px 14px color-mix(in srgb,var(--shade) 60%,transparent)}
+ #shutit:hover{text-decoration:none}#tale .go:hover,.row button:hover,.press:hover,button.chart:not(:disabled):hover{transform:none}#tale .go:active,.row button:active,.press:active{transform:translateY(1px)}
+ #menu{max-height:calc(100vh - 70px);max-height:calc(100svh - 70px);overflow:auto;overscroll-behavior:contain}#menu button{line-height:1.7}
+ #letter .copy{padding:8px 0 8px 14px;margin-block:-8px}
+ #letter .done a,#letter .done button{display:inline-block;padding:8px 0}
+ #letter.typing .hole{border-top-width:8px;border-bottom-width:10px}#letter.typing #note{padding-top:18px}
+ #letter.tiny h2,#letter.tiny .to{display:none}
+ input[type=range]{height:44px}
 }
 @media(prefers-reduced-motion:reduce){#hint.on,.slip div{animation:none}.tiles i,.heap button{transition:none}}
 </style>
@@ -192,7 +208,7 @@ button.chart:not(:disabled):hover{transform:translateY(-4px)}
 <div class="paper"><p class="to"><span>To</span><a href="mailto:yuvatej2808@gmail.com">yuvatej2808@gmail.com</a><button type="button" class="copy">copy</button></p>
 <label class="sr" for="say">Your message</label><textarea id="say" placeholder="write me something"></textarea></div>
 <div class="foot"><div class="hole"><button id="send"><i id="slot"></i>Send</button></div><p id="note" role="status"></p></div>
-<div class="done"><h2>ALMOST SENT</h2><p>Your email app should be open with your message in it. Hit send there and I'll get it.</p><a id="gmail" target="_blank" rel="noopener">use Gmail instead</a><button type="button" id="again">write another</button></div></form></div>
+<div class="done"><h2>ALMOST SENT</h2><p>Your email app should be open with your message in it. Hit send there and I'll get it.</p><a id="mailapp" hidden>open email</a><a id="gmail" target="_blank" rel="noopener">use Gmail instead</a><button type="button" id="again">write another</button></div></form></div>
 <nav class="corner" aria-label="Site"><button id="skip">skip intro</button><button id="rooms" aria-expanded="false" hidden>rooms</button></nav>
 <div id="menu" hidden></div>
 
@@ -246,6 +262,11 @@ const tagTones=['#a82a33','#2a3a6e','#2b6850','#23636d','#a9502f'];
 const $=id=>document.getElementById(id);
 const clamp=v=>Math.min(1,Math.max(0,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)};
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const TOUCH=matchMedia('(hover:none) and (pointer:coarse)').matches;
+// one screen = the tallest the window gets. On a phone the browser's bars come and go, and nothing should move when they do
+const rule=document.createElement('div');rule.style.cssText='position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';document.body.append(rule);
+let VW=0,VH=0;const measure=()=>{const w=rule.offsetWidth||innerWidth,h=rule.offsetHeight||innerHeight,moved=w!==VW||h!==VH;VW=w;VH=h;return moved};measure();
+if(TOUCH){const tap=q=>{for(const k in q){if(typeof q[k]==='string'){if(k==='text'||!/^(pic|look|open|paint)$/.test(k))q[k]=q[k].replace(/\bClick\b/g,'Tap').replace(/\bclick\b/g,'tap')}else if(q[k]&&typeof q[k]==='object')tap(q[k])}};tap(rooms)}
 const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PIC={}; // the photos, unpacked while the loading screen is up
@@ -387,7 +408,9 @@ const open={
   const put=()=>{const W=w.clientWidth*s,h=H()*s;x=Math.min(0,Math.max(w.clientWidth-W,x));y=h<w.clientHeight?(w.clientHeight-h)/2:Math.min(0,Math.max(w.clientHeight-h,y));m.style.transform=`translate(${x}px,${y}px) scale(${s})`};
   const zoom=(k,px=w.clientWidth/2,py=w.clientHeight/2)=>{const o=s;s=Math.min(5,Math.max(1,s*k));x=px-(px-x)*s/o;y=py-(py-y)*s/o;put()};
   w.onwheel=e=>{e.preventDefault();const r=w.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0016),e.clientX-r.left,e.clientY-r.top)};
-  w.onpointerdown=e=>{go=[e.clientX-x,e.clientY-y];w.setPointerCapture(e.pointerId);w.style.cursor='grabbing'};w.onpointermove=e=>{if(go){x=e.clientX-go[0];y=e.clientY-go[1];put()}};w.onpointerup=()=>{go=null;w.style.cursor='grab'};
+  w.onpointerdown=e=>{if(!e.isPrimary)return;go=[e.clientX-x,e.clientY-y];w.setPointerCapture(e.pointerId);w.style.cursor='grabbing'};w.onpointermove=e=>{if(go){x=e.clientX-go[0];y=e.clientY-go[1];put()}};w.onpointerup=()=>{go=null;w.style.cursor='grab'};
+  let gap=0;const two=e=>{const[a,b]=e.touches,r=w.getBoundingClientRect();return[Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top]};
+  w.addEventListener('touchstart',e=>{if(e.touches.length===2){go=null;gap=two(e)[0]}},{passive:true});w.addEventListener('touchmove',e=>{if(e.touches.length!==2||!gap)return;go=null;const[d,px,py]=two(e);zoom(d/gap,px,py);gap=d},{passive:true});w.addEventListener('touchend',()=>gap=0);
   w.ondblclick=e=>{const r=w.getBoundingClientRect();zoom(s>2?.01:2.6,e.clientX-r.left,e.clientY-r.top)};
   const r=row();press('Closer',()=>zoom(1.6),r);press('Back',()=>zoom(1/1.6),r);requestAnimationFrame(put);addEventListener('resize',put);onStop(()=>removeEventListener('resize',put));
  },
@@ -426,8 +449,8 @@ const open={
 
  loupe(d){
   const[w,m]=picture(d.pic,d.title),o=el('div','over'),z=2.6,R=()=>Math.min(130,w.clientWidth*.22);w.append(o);w.style.touchAction='none';w.style.cursor='none';o.style.cssText+=';pointer-events:none;border-radius:50%;border:3px solid #16203f;box-shadow:0 12px 34px #0008;background-repeat:no-repeat;inset:auto;opacity:0;transition:opacity .2s';
-  const put=e=>{const r=w.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,q=R();o.style.opacity=1;o.style.width=o.style.height=q*2+'px';o.style.left=x-q+'px';o.style.top=y-q+'px';o.style.backgroundImage=`url(${big(d.pic)})`;o.style.backgroundSize=`${r.width*z}px ${r.height*z}px`;o.style.backgroundPosition=`${q-3-x*z}px ${q-3-y*z}px`};
-  w.onpointermove=w.onpointerdown=put;w.onpointerleave=()=>o.style.opacity=0;
+  const put=e=>{const r=w.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,q=R();o.style.opacity=1;o.style.width=o.style.height=q*2+'px';o.style.left=x-q+'px';o.style.top=y-q-(TOUCH?q+34:0)+'px';o.style.backgroundImage=`url(${big(d.pic)})`;o.style.backgroundSize=`${r.width*z}px ${r.height*z}px`;o.style.backgroundPosition=`${q-3-x*z}px ${q-3-y*z}px`};
+  w.onpointermove=w.onpointerdown=put;w.onpointerleave=w.onpointercancel=()=>o.style.opacity=0;if(TOUCH)w.style.overflow='visible';
  },
 
  beat(){ // you are the heartbeat. The heart is the same one that walks you through the first room
@@ -440,7 +463,7 @@ const open={
    g.strokeStyle='#f4f3ef';g.lineWidth=4;g.lineJoin='round';g.beginPath();for(let x=0;x<=W;x+=3){const u=t-(W-x)/230;let y=0;for(let i=hits.length;i--;){const a=u-hits[i];if(a<-.2)continue;if(a>.6)break;y+=9*Math.exp(-(((a+.11)/.03)**2))-13*Math.exp(-(((a+.03)/.011)**2))+96*Math.exp(-(((a)/.012)**2))-26*Math.exp(-(((a-.035)/.013)**2))+17*Math.exp(-(((a-.24)/.05)**2))}g.lineTo(x,628-y)}g.stroke();
    if(hits.length&&t-hits[hits.length-1]>2.2&&!c.flat){c.flat=1;say.textContent=hits.length>1?'And we lost it. Go again.':'One beat. Keep going.'}});
   c.style.cursor='pointer';c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','A heart. Click or press space to make it beat');
-  const say=el('p','count','CLICK');say.setAttribute('role','status');stage.append(say);
+  const say=el('p','count',TOUCH?'TAP':'CLICK');say.setAttribute('role','status');stage.append(say);
   const hit=()=>{pop=0;c.flat=0;if(hits.length&&t0-hits[hits.length-1]>2.2)hits.length=0;hits.push(t0);if(hits.length>40)hits.shift();const a=hits.slice(-6);if(a.length<4){say.textContent='KEEP GOING';return}const r=Math.round(60*(a.length-1)/(a[a.length-1]-a[0]));say.textContent=r+(r<100?' A MINUTE. FASTER':r>120?' A MINUTE. SLOW DOWN':' A MINUTE. PERFECT')};
   c.addEventListener('pointerdown',hit);c.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();hit()}};
  },
@@ -455,9 +478,9 @@ const open={
   b.onclick=e=>{const r=b.getBoundingClientRect();pop(r.left+r.width*.62,r.top+r.height*.25,150);if(!calm)b.animate([{transform:'none'},{transform:'translateY(-9%) rotate(-5deg)'},{transform:'none'},{transform:'translateY(-4%) rotate(4deg)'},{transform:'none'}],{duration:620,easing:'ease-out'})};
  },
  keep(d){ // thirty of him, yours to keep
-  const w=el('div','hold'),m=new Image();m.src=big(d.pic);m.alt='Tej\u2019s face thirty times over a rack of painty aprons';m.draggable=false;w.append(m);stage.append(w);const pop=party(['#f4f3ef','#e9d9a4','#c9774f','#8fa3c8','#d9b27c']),say=el('p','big-say');say.setAttribute('role','status');
+  const w=el('div','hold'),m=new Image();m.src=big(d.pic);m.alt='Tej\u2019s face thirty times over a rack of painty aprons';m.className='mine';m.draggable=false;w.append(m);stage.append(w);const pop=party(['#f4f3ef','#e9d9a4','#c9774f','#8fa3c8','#d9b27c']),say=el('p','big-say');say.setAttribute('role','status');
   const ready_=window.WALLPAPER?Promise.resolve():fetchScript('pics/wallpaper.js');
-  const save=async()=>{const r=m.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;try{await ready_;const u=URL.createObjectURL(new Blob([Uint8Array.from(atob(window.WALLPAPER),c=>c.charCodeAt(0))],{type:'image/png'})),a=el('a');a.href=u;a.download='thirty-tejs.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say.textContent='Here you go, for your next amazing wallpaper!!!';pop(x,y,110)}catch(q){say.textContent='It didn\u2019t save. Try right clicking the picture instead.'}};
+  const save=async()=>{const r=m.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;try{await ready_;const f=new File([Uint8Array.from(atob(window.WALLPAPER),c=>c.charCodeAt(0))],'thirty-tejs.png',{type:'image/png'});if(TOUCH&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(q){if(q.name==='AbortError')return;throw q}say.textContent='Here you go, for your next amazing wallpaper!!!';pop(x,y,110);return}const u=URL.createObjectURL(f),a=el('a');a.href=u;a.download='thirty-tejs.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say.textContent='Here you go, for your next amazing wallpaper!!!';pop(x,y,110)}catch(q){say.textContent='It didn\u2019t save. Try '+(TOUCH?'holding down on':'right clicking')+' the picture instead.'}};
   const list=d.room.items.filter(i=>i.look==='hung'),r=row();{const side=el('div','row');side.style.margin='22px 0';tale.append(side);press('Save pic',save,side)}tale.append(say);press('Next print',()=>openPage(list[(list.indexOf(d)+1)%list.length]),r);
  },
 
@@ -480,9 +503,9 @@ const open={
   const again=press('Next patient',deal,r);deal();r.append(el('p','','The people are made up. The markers are real HLA types.'));
  },
  tags(){
-  let top=1;stage.classList.add('tall');const W=stage.clientWidth,H=Math.max(stage.clientHeight,innerHeight*.7),bw=innerWidth<800?170:250,cols=Math.max(2,Math.floor((W-20)/(bw*1.02))),n=Math.ceil(roles.length/cols),top0=innerWidth<800?64:30;
+  let top=1;stage.classList.add('tall');const W=stage.clientWidth,H=Math.max(stage.clientHeight,innerHeight*.7),bw=innerWidth<800?170:250,cols=Math.max(2,Math.floor((W-20)/(bw*1.02))),n=Math.ceil(roles.length/cols),top0=innerWidth<800?TOUCH?82:64:30;
   roles.forEach((a,i)=>{const t=el('div','tag','<b>I\u2019M PART OF</b><span></span>');t.querySelector('b').style.background=tagTones[i%5];t.querySelector('span').textContent=a;
-   const last=roles.length%cols,inLast=last&&i>=roles.length-last;let x=10+((i%cols)+(inLast?(cols-last)/2:0))*((W-bw-20)/Math.max(1,cols-1)),y=top0+Math.floor(i/cols)*Math.min(175,(H-140-top0)/Math.max(1,n-1)),a_=((i*37)%13)-6,go=null;const put=()=>t.style.transform=`translate(${x}px,${y}px) rotate(${a_}deg)`;t.style.left=t.style.top=0;put();
+   const last=roles.length%cols,inLast=last&&i>=roles.length-last;let x=10+((i%cols)+(inLast?(cols-last)/2:0))*((W-bw-20)/Math.max(1,cols-1)),y=top0+Math.floor(i/cols)*Math.max(innerWidth<800?84:0,Math.min(175,(H-140-top0)/Math.max(1,n-1))),a_=((i*37)%13)-6,go=null;const put=()=>t.style.transform=`translate(${x}px,${y}px) rotate(${a_}deg)`;t.style.left=t.style.top=0;put();
    t.onpointerdown=e=>{go=[e.clientX-x,e.clientY-y];t.setPointerCapture(e.pointerId);t.style.zIndex=++top};t.onpointermove=e=>{if(go){const nx=e.clientX-go[0];a_+=Math.max(-3,Math.min(3,(nx-x)*.12));a_*=.97;x=nx;y=e.clientY-go[1];put()}};t.onpointerup=()=>go=null;stage.append(t)});
  },
  records(){ // a wheel of discs. Scroll, drag or click: the picked one slides into the middle
@@ -535,19 +558,21 @@ const open={
  }
 };
 function openPage(d,from){
- const again=!page.hidden;if(!again)opener=document.activeElement;clear();
+ const again=!page.hidden;if(!again){opener=document.activeElement;openPage.y=scrollY}clear();
  const r=d.room;page.style.setProperty('--bg',d.bg||r.wall);page.style.setProperty('--ink',d.ink||r.ink);if(PIC.x_plaster)page.style.setProperty('--wall',`url(${PIC.x_plaster.src})`);
  stage=el('div');stage.id='stage';tale=el('div');tale.id='tale';const x=el('button','','close');x.id='shutit';x.onclick=closePage;page.replaceChildren(stage,tale,x);
  const h=el('h2');h.id='ptitle';h.textContent=d.head||d.title;tale.append(h);
  for(const p of d.text||(d.open==='plain'?[]:['This one\u2019s from my AP Photo project. When you don\u2019t live in the moment, everything fades away.','Move around and the picture fades. Hold still and it comes back.'])){const q=el('p');q.textContent=p;tale.append(q)}
  if(d.link){const a=el('a','go');a.textContent=d.link[0];a.href=d.link[1];a.target='_blank';a.rel='noopener';tale.append(a)}
- page.classList.toggle('solo',d.open==='plain');page.classList.toggle('long',d.open==='records');page.hidden=false;page.scrollTop=0;document.body.classList.add('shut');open[d.open](d);
+ page.classList.toggle('solo',d.open==='plain');page.classList.toggle('long',d.open==='records');page.hidden=false;page.scrollTop=0;document.body.classList.add('shut');if(TOUCH)document.body.style.background=d.bg||r.wall;open[d.open](d);
  // the thing you clicked opens out into its own page
  if(from&&!calm)page.animate([{clipPath:`inset(${from[1]}px ${innerWidth-from[2]}px ${innerHeight-from[3]}px ${from[0]}px)`},{clipPath:'inset(0px 0px 0px 0px)'}],{duration:620,easing:'cubic-bezier(.7,0,.15,1)'});
  if(!again)x.focus({preventScroll:true});
 }
+// a finger that is scrolling still counts as moving
+if(TOUCH)page.addEventListener('touchmove',e=>{const t=e.touches[0];page.onpointermove?.({clientX:t.clientX,clientY:t.clientY})},{passive:true});
 function clear(){stops_.forEach(f=>f());stops_=[];page.onpointermove=null}
-function closePage(){if(page.hidden)return;clear();page.hidden=true;page.replaceChildren();document.body.classList.remove('shut');opener?.focus?.({preventScroll:true});kick(1)}
+function closePage(){if(page.hidden)return;clear();page.hidden=true;page.replaceChildren();document.body.classList.remove('shut');if(TOUCH){document.body.style.background='';if(Math.abs(scrollY-openPage.y)>2)scrollTo(0,openPage.y)}opener?.focus?.({preventScroll:true});kick(1)}
 addEventListener('keydown',e=>{
  if(e.key==='Escape'){closePage();showMenu(false)}
  if(e.key==='Tab'&&!page.hidden){const f=[...page.querySelectorAll('button:not([hidden]),a,input,[tabindex="0"]')].filter(q=>q.tabIndex>=0&&q.offsetParent!==null),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
@@ -617,7 +642,7 @@ function prepare(at){
 // on tall screens only a slice of the film fits, so the slice follows the shuttle
 const path=[[0,.60],[60,.72],[132,.89],[150,.89],[190,.66],[260,.60],[310,.46],[390,.45],[480,.475],[665,.5]];
 function follow(at){
- const part=innerWidth/innerHeight/(16/9);if(TALL||part>.75){film.style.removeProperty('--x');return}
+ const part=VW/VH/(16/9);if(TALL||part>.75){film.style.removeProperty('--x');return}
  let k=1;while(k<path.length-1&&path[k][0]<at)k++;const[a,x]=path[k-1],[b,y]=path[k],c=x+(y-x)*smooth((at-a)/(b-a));
  film.style.setProperty('--x',clamp((c-part/2)/(1-part))*100+'%');
 }
@@ -832,10 +857,10 @@ function draw(){
 }
 const alive=()=>!!dots&&(!!mail.t||!calm&&quality===1&&sv>=FILM&&!mail.sent&&page.hidden); // a slow drift, only on computers that keep up
 const aimAt={x:0,y:0,tx:0,ty:0,t:-9,s:0};
-addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||sv<FILM)return;aimAt.x=aimAt.tx=e.clientX/innerWidth*2-1;aimAt.y=aimAt.ty=1-e.clientY/innerHeight*2;aimAt.t=performance.now()/1000-.6;aimAt.s=.6;kick()});
-addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||sv<FILM)return;aimAt.tx=e.clientX/innerWidth*2-1;aimAt.ty=1-e.clientY/innerHeight*2;aimAt.t=performance.now()/1000;kick()});
+addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||sv<FILM)return;aimAt.x=aimAt.tx=e.clientX/VW*2-1;aimAt.y=aimAt.ty=1-e.clientY/VH*2;aimAt.t=performance.now()/1000-.6;aimAt.s=.6;kick()});
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||sv<FILM)return;aimAt.tx=e.clientX/VW*2-1;aimAt.ty=1-e.clientY/VH*2;aimAt.t=performance.now()/1000;kick()});
 const mail={t:0,sent:false,rect:null};
-const spot=(q,far,T,asp)=>[((q.left+q.width/2)/innerWidth*2-1)*T*asp*far,(1-(q.top+q.height/2)/innerHeight*2)*T*far,q.width/innerWidth*2*T*asp*far,q.height/innerHeight*2*T*far]; // a box on the page, measured in the 3D world
+const spot=(q,far,T,asp)=>[((q.left+q.width/2)/VW*2-1)*T*asp*far,(1-(q.top+q.height/2)/VH*2)*T*far,q.width/VW*2*T*asp*far,q.height/VH*2*T*far]; // a box on the page, measured in the 3D world
 // streams of dots along the path it just flew, thinner the older they are
 function wind(path,t,amount,k,view,z,now,h){
  const W=dots.W;W.visible=amount>.02&&dots.G.visible;if(!W.visible)return;
@@ -850,7 +875,7 @@ function wind(path,t,amount,k,view,z,now,h){
 }
 function fly(pos,tail,tall){
  const bye=$('bye'),near=pos.z<end+3.1,run=((end+3.1-pos.z)/PER+tail)/1.12,card=near?tall?smooth((tail-.62)/.28):smooth((run-.24)/.22):0;bye.hidden=!(ready&&card>0);bye.style.opacity=mail.t?1:card;
- if(!dots)return;const{G,U,geo,S,btn}=dots,T=Math.tan(cam.fov*DEG/2),asp=cam.aspect,h=innerHeight,m=pos.z,now=performance.now()/1000,drift=quality===1&&!calm?1:0;
+ if(!dots)return;const{G,U,geo,S,btn}=dots,T=Math.tan(cam.fov*DEG/2),asp=cam.aspect,h=VH,m=pos.z,now=performance.now()/1000,drift=quality===1&&!calm?1:0;
  if(!doors)doors=shells.slice(1).map(s=>({z:s.z,L:s.L}));
  const n=doors.length,A=tall?5.6:AHEAD,oz=m-A,wall=doors[n-1].z-doors[n-1].L; // the photo at the very end
  // each change begins as the dots go through a door, and is done about halfway through that room
@@ -912,8 +937,20 @@ $('letter').onsubmit=e=>{e.preventDefault();if(mail.t||mail.sent)return;
  note.textContent='';say.blur();mail.rect=$('letter').getBoundingClientRect();$('letter').classList.add('off');
  if(dots&&!calm){mail.t=performance.now()/1000;kick(1)}else{mail.sent=true;after()}};
 say.oninput=()=>note.textContent='';
-function after(){$('letter').classList.remove('off');$('letter').classList.add('sent');$('gmail').href=gmail();location.href=`mailto:${MAIL}?subject=${encodeURIComponent('hi tej')}&body=${encodeURIComponent(say.value.replace(/\r?\n/g,'\r\n'))}`}
+function after(){setTimeout(perch,60);$('letter').classList.remove('off');$('mailapp').hidden=!TOUCH;$('mailapp').href=`mailto:${MAIL}?subject=${encodeURIComponent('hi tej')}&body=${encodeURIComponent(say.value.replace(/\r?\n/g,'\r\n'))}`;$('letter').classList.add('sent');$('gmail').href=gmail();location.href=`mailto:${MAIL}?subject=${encodeURIComponent('hi tej')}&body=${encodeURIComponent(say.value.replace(/\r?\n/g,'\r\n'))}`}
 $('again').onclick=()=>{mail.sent=false;$('letter').classList.remove('sent');say.value='';kick(1);say.focus()};
+
+/* on a phone the letter sits right on top of the keyboard, so Send is always there */
+function perch(){
+ const V=window.visualViewport;if(!TOUCH||!V||mail.t)return;
+ const b=$('bye'),L=$('letter'),was=perch.on,on=document.activeElement===say&&V.height*V.scale<VH*.8;
+ perch.on=on;L.classList.toggle('typing',on);L.classList.toggle('tiny',on&&V.height<300);
+ if(on){const rest=L.offsetHeight-say.offsetHeight;say.style.height=Math.max(32,Math.min(150,V.height-rest-20))+'px';b.style.bottom='auto';b.style.top=V.offsetTop+V.height-L.offsetHeight-10+'px'}
+ else{say.style.height=b.style.top=b.style.bottom='';if(was){if(measure())size.max=0;scrollTo(0,goalEnd()*VH);size()}}
+ kick(1);
+}
+if(TOUCH&&window.visualViewport){visualViewport.addEventListener('resize',perch);visualViewport.addEventListener('scroll',perch);
+ say.addEventListener('focus',()=>[0,120,350,700].forEach(t=>setTimeout(perch,t)));say.addEventListener('blur',()=>setTimeout(perch,250))}
 
 /* the blue wall: my photos land on it one after another as you walk up. Click one to see it big */
 const PINS=[ // photo, big version, x, y, width, tilt
@@ -925,26 +962,29 @@ async function hang(){
  for(const[k,s]of Object.entries(window.WALLPICS||{})){const m=new Image();m.src=s;try{await m.decode();PIC[k]=m}catch(e){}}window.WALLPICS=null;
  PINS.forEach(([k,b,x,y,w,a],i)=>{const m=PIC[k];if(!m)return;const W=460,H=Math.round(W*m.height/m.width),q=22,L=sheet(W+q*2,H+q*2+34,g=>{g.fillStyle='#0a0f2038';g.fillRect(6,20,W+q*2-6,H+q*2+14);g.fillStyle='#fdfdfb';g.fillRect(0,10,W+q*2-6,H+q*2);cover(g,m,q-3,q+10,W,H);tape(g,(W+q*2)/2+(i*37%60)-30,16,(i%2?-.06:.05),104)},SMALL);L.redo();L.t.anisotropy=8;
   const h=w*L.c.height/L.c.width,p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),flatMat({map:L.t,transparent:true,color:'#e9e5dc'}));p.position.set(x,y,START+.03);p.renderOrder=2;p.visible=false;site.add(p);renderer.initTexture(L.t);
-  p.userData={w,h,a:a*Math.PI/180,x,y,at:8.3-i*.36,i,d:{room:rooms[0],title:'The wall',open:'pile',pics:[...PINS.slice(i),...PINS.slice(0,i)].slice(0,7).map(q=>q[1]),text:['Click the top photo to see the next one.']}};pins.push(p)});
+  p.userData={w,h,a:a*Math.PI/180,x,y,at:8.3-i*.36,i,d:{room:rooms[0],title:'The wall',open:'pile',pics:[...PINS.slice(i),...PINS.slice(0,i)].slice(0,7).map(q=>q[1]),text:[(TOUCH?'Tap':'Click')+' the top photo to see the next one.']}};pins.push(p)});
 }
 function photoWall(m){for(const p of pins){const u=p.userData,t=clamp((u.at-m)/1.15),e=1-(1-t)**3,go=1-e;p.visible=t>0&&m>START-.3;if(!p.visible)continue;p.scale.setScalar(1+.75*go);p.position.set(u.x*(1+.10*go),u.y+.25*go,START+.03+u.i*.003+1.5*go);p.rotation.z=u.a+(u.i%2?1:-1)*.5*go;p.material.opacity=clamp(t*4)}}
 
 /* ---------- timeline, measured in screens scrolled ---------- */
 const FILM=8.7,HALL=11.7,PER=6; // the film lasts 8.7 screens of scrolling, then the first hall with the name in it, then the rooms
 let quality=1,slow=0,prev=0;
-function ratio(){renderer.setPixelRatio(quality*Math.min(devicePixelRatio,1.5,Math.sqrt(2.5e6/(innerWidth*innerHeight))))}
+function ratio(){renderer.setPixelRatio(quality*Math.min(devicePixelRatio,TOUCH?2:1.5,Math.sqrt(2.5e6/(VW*VH))))}
 function adapt(now){ // if frames keep arriving late, draw a little less sharply
  const gap=now-prev;prev=now;if(gap>100)return;slow=gap>24?slow+1:Math.max(0,slow-1);
- if(slow>20&&quality>.65){quality-=.15;slow=0;ratio();renderer.setSize(innerWidth,innerHeight,false)}
+ if(slow>20&&quality>.65){quality-=.15;slow=0;ratio();renderer.setSize(VW,VH,false)}
 }
 function size(){
+ if(perch.on)return; // the keyboard is up
+ const at=size.max?sv:0;if(!measure()&&size.max===goalEnd()){kick(1);return}
  ratio();
- renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?80:60;cam.updateProjectionMatrix();
- $('track').style.height=(HALL+(-2-end)/PER+TAIL+1)*100+'vh';kick(1);
+ renderer.setSize(VW,VH,false);cam.aspect=VW/VH;cam.fov=cam.aspect<1?80:60;cam.updateProjectionMatrix();
+ size.max=goalEnd();$('track').style.height=(size.max+1)*VH+'px';if(at)scrollTo(0,at*VH);kick(1);
 }
+const goalEnd=()=>HALL+(-2-end)/PER+TAIL;
 const frameAt=v=>clamp(v/FILM)*(FRAMES-1);
 // come to rest on a whole frame, so a paused picture is always crisp
-const target=()=>{const v=scrollY/innerHeight;return v<FILM?Math.round(frameAt(v))/(FRAMES-1)*FILM:v};
+const target=()=>{if(perch.on)return size.max;const v=Math.min(size.max||1e9,scrollY/VH);return v<FILM?Math.round(frameAt(v))/(FRAMES-1)*FILM:v};
 let sv=target(),last=0,running=false,over=null;
 function kick(fresh){if(fresh===1)still=false;if(!running){running=true;last=0;requestAnimationFrame(frame)}}
 function frame(now){
@@ -998,12 +1038,12 @@ addEventListener('scroll',kick,{passive:true});addEventListener('resize',size);
 screen.orientation?.addEventListener?.('change',()=>{if(sv<FILM&&TALL===screen.orientation.type.startsWith('landscape'))location.reload()}); // turned sideways during the serve: get the other film
 
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
-function edges(c){const u=c.userData,xs=[],ys=[];for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const p=c.localToWorld(V(a*u.w/2,b*u.h/2,0)).project(cam);xs.push((p.x+1)/2*innerWidth);ys.push((1-p.y)/2*innerHeight)}return[Math.max(0,Math.min(...xs)),Math.max(0,Math.min(...ys)),Math.min(innerWidth,Math.max(...xs)),Math.min(innerHeight,Math.max(...ys))]}
+function edges(c){const u=c.userData,xs=[],ys=[];for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const p=c.localToWorld(V(a*u.w/2,b*u.h/2,0)).project(cam);xs.push((p.x+1)/2*VW);ys.push((1-p.y)/2*VH)}return[Math.max(0,Math.min(...xs)),Math.max(0,Math.min(...ys)),Math.min(innerWidth,Math.max(...xs)),Math.min(innerHeight,Math.max(...ys))]}
 // what is under the pointer. Walls block, and close to an edge still counts
 const solid=()=>shells.flatMap(s=>s.G.visible?s.G.children.filter(o=>o.geometry===endGeo):[]);
-function quad(c){const u=c.userData,q=[];for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const p=c.localToWorld(V(a*u.w/2,b*u.h/2,0));if(p.z>cam.position.z-.12)return null;p.project(cam);q.push([(p.x+1)/2*innerWidth,(1-p.y)/2*innerHeight])}return q}
+function quad(c){const u=c.userData,q=[];for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const p=c.localToWorld(V(a*u.w/2,b*u.h/2,0));if(p.z>cam.position.z-.12)return null;p.project(cam);q.push([(p.x+1)/2*VW,(1-p.y)/2*VH])}return q}
 function away(q,x,y){let inn=true,s=0,best=1e9;for(let i=0;i<4;i++){const[a,b]=q[i],[c,d]=q[(i+1)%4],ex=c-a,ey=d-b,cr=ex*(y-b)-ey*(x-a);if(s&&Math.sign(cr)!==s)inn=false;s=s||Math.sign(cr);const t=clamp(((x-a)*ex+(y-b)*ey)/(ex*ex+ey*ey||1));best=Math.min(best,Math.hypot(a+ex*t-x,b+ey*t-y))}return inn?0:best}
-const pick=e=>{if(sv<FILM+.3||!page.hidden)return null;const X=e.clientX,Y=e.clientY;mouse.set(X/innerWidth*2-1,-Y/innerHeight*2+1);ray.setFromCamera(mouse,cam);
+const pick=e=>{if(sv<FILM+.3||!page.hidden)return null;const X=e.clientX,Y=e.clientY;mouse.set(X/VW*2-1,-Y/VH*2+1);ray.setFromCamera(mouse,cam);
  const wall=ray.intersectObjects(solid())[0],stop=wall?wall.distance+.25:1e9,all=[...pins,...cards].filter(c=>c.visible&&c.userData.d.open),h=ray.intersectObjects(all)[0];
  if(h&&h.distance<Math.min(stop,17))return h.object;
  const slack=e.pointerType==='touch'?30:16;let got=null,near=1e9;for(const c of all){const D=c.position.distanceTo(cam.position);if(D>12||D>stop+1.5||D>near)continue;const q=quad(c);if(q&&away(q,X,Y)<(c===over?slack*2:slack)){got=c;near=D}}return got};
@@ -1013,7 +1053,7 @@ $('gl').addEventListener('pointerdown',e=>press_={x:e.clientX,y:e.clientY,c:pick
 $('gl').addEventListener('click',e=>{const p=press_,c=(p&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<14&&p.c)||pick(e);press_=null;showMenu(false);if(c)openPage(c.userData.d,edges(c))});
 
 /* getting around */
-const jump=v=>{scrollTo(0,v*innerHeight);sv=v;kick(1)};
+const jump=v=>{scrollTo(0,v*VH);sv=v;kick(1)};
 $('skip').onclick=()=>jump(FILM+.05);
 const menu=$('menu');
 function showMenu(on){if(menu.hidden===!on)return;menu.hidden=!on;$('rooms').setAttribute('aria-expanded',on)}
