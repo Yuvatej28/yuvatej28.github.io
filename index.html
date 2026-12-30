@@ -27,9 +27,10 @@ html,body{overflow-x:clip}
 body{margin:0;background:#0a0d18;color:#f5f6fa;font:18px/1.5 'Work Sans',system-ui,sans-serif}
 [hidden]{display:none!important}
 #gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:pan-y}
-#film{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;overflow:hidden}
+#film{background:url(intro/first.webp) center/cover;position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;overflow:hidden}
 #film canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x,50%) 50%;visibility:hidden}
 #track{height:1800vh}
+@media (max-aspect-ratio:4/5) and (pointer:coarse){#film{background-image:url(intro/tall.webp)}}
 #hint{position:fixed;left:0;right:0;bottom:8vh;text-align:center;pointer-events:none;font-size:17px;letter-spacing:.16em;color:#fff;text-shadow:0 0 14px #000c,0 1px 3px #000b;opacity:0;transition:opacity .6s}
 #hint.on{opacity:1;animation:nudge 2.2s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(7px)}}
@@ -184,7 +185,7 @@ button.chart:not(:disabled):hover{transform:translateY(-4px)}
 <canvas id="gl" role="img" aria-label="Tej's portfolio as a hallway of rooms. Scroll to walk through."></canvas>
 <div id="air"></div>
 <div id="dark"></div>
-<div id="film" aria-hidden="true" style="background:url(intro/first.webp) center/cover"></div>
+<div id="film" aria-hidden="true"></div>
 <div id="track"></div>
 <div id="hint">scroll</div>
 <div id="bye" hidden><form id="letter"><h2>SAY HI</h2>
@@ -560,11 +561,12 @@ const site=new THREE.Group();scene.add(site);
 /* ---------- the opening: a film rendered in Blender, played by your scroll ---------- */
 const FRAMES=665,HIT=480;                       // the shuttle reaches the glass on frame 480
 const film=$('film'),have=new Set();
+const TALL=matchMedia('(max-aspect-ratio:4/5) and (pointer:coarse)').matches,FW=TALL?540:1280,FH=TALL?1080:720; // phones held upright get the serve filmed upright
 // Background workers unpack the pictures, so scrolling never waits for them.
-const unpack=`const B={},pix=(w,h)=>new OffscreenCanvas(w,h).getContext('2d',{willReadFrequently:true}),G=pix(1280,720);
+const unpack=`const B={},pix=(w,h)=>new OffscreenCanvas(w,h).getContext('2d',{willReadFrequently:true}),G=pix(${FW},${FH});
 const bytes=s=>{const t=atob(s),a=new Uint8Array(t.length);for(let k=0;k<t.length;k++)a[k]=t.charCodeAt(k);return a};
 const open=a=>createImageBitmap(new Blob([a],{type:'image/webp'}));
-const read=m=>{G.drawImage(m,0,0,1280,720);m.close();return G.getImageData(0,0,1280,720)};
+const read=m=>{G.drawImage(m,0,0,${FW},${FH});m.close();return G.getImageData(0,0,${FW},${FH})};
 onmessage=async({data:d})=>{
  if(d.add){for(const[i,...s]of d.add)B[i]=s.map(bytes);postMessage({added:d.add.map(x=>x[0])});return}
  let m=null;try{
@@ -591,13 +593,13 @@ window.FILM_PART=list=>crew.forEach((w,n)=>w.postMessage({add:list.filter(x=>x[0
 const fetchScript=src=>new Promise(r=>{const t=document.createElement('script');t.src=src;t.onload=t.onerror=()=>{t.remove();r()};document.head.append(t)});
 const packed=Promise.all([fetchScript('pics/pack.js'),fetchScript('pics/dots.js')]).then(dress); // photos for the letters and the rooms
 packed.finally(()=>loaded(got+1));
-(async()=>{for(let n=0;n<8;n++){await fetchScript(`intro/${LITE?'lite':'part'}${n}.js`);loaded(got+1)}})();
+(async()=>{for(let n=0;n<8;n++){await fetchScript(`intro/${TALL?'tall':LITE?'lite':'part'}${n}.js`);loaded(got+1)}})();
 // A fixed set of canvases holds the frames around you. They are reused, never thrown away,
 // so memory stays the same however long you scroll back and forth.
-const slots=[...Array(20)].map(()=>{const c=document.createElement('canvas');c.width=1280;c.height=720;film.append(c);return{c,g:c.getContext('2d'),i:-1,busy:false}});
+const slots=[...Array(20)].map(()=>{const c=document.createElement('canvas');c.width=FW;c.height=FH;film.append(c);return{c,g:c.getContext('2d'),i:-1,busy:false}});
 crew.forEach(w=>w.onmessage=({data:d})=>{
  if(d.added){d.added.forEach(i=>have.add(i));kick();return}
- const s=slots[d.s];if(d.m){s.g.clearRect(0,0,1280,720);s.g.drawImage(d.m,0,0,1280,720);d.m.close();s.i=d.i}else have.delete(d.i);
+ const s=slots[d.s];if(d.m){s.g.clearRect(0,0,FW,FH);s.g.drawImage(d.m,0,0,FW,FH);d.m.close();s.i=d.i}else have.delete(d.i);
  s.busy=false;s.next=null;working--;kick()});
 let now_=0,before=0,working=0,shown=null;
 function prepare(at){
@@ -615,7 +617,7 @@ function prepare(at){
 // on tall screens only a slice of the film fits, so the slice follows the shuttle
 const path=[[0,.60],[60,.72],[132,.89],[150,.89],[190,.66],[260,.60],[310,.46],[390,.45],[480,.475],[665,.5]];
 function follow(at){
- const part=innerWidth/innerHeight/(16/9);if(part>.75){film.style.removeProperty('--x');return}
+ const part=innerWidth/innerHeight/(16/9);if(TALL||part>.75){film.style.removeProperty('--x');return}
  let k=1;while(k<path.length-1&&path[k][0]<at)k++;const[a,x]=path[k-1],[b,y]=path[k],c=x+(y-x)*smooth((at-a)/(b-a));
  film.style.setProperty('--x',clamp((c-part/2)/(1-part))*100+'%');
 }
@@ -993,6 +995,7 @@ function pose(){
 // the scroll note shows once, then leaves for good as soon as you move
 addEventListener('scroll',()=>{const h=$('hint');if(h&&scrollY>40){h.classList.remove('on');setTimeout(()=>h.remove(),700)}},{passive:true});
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',size);
+screen.orientation?.addEventListener?.('change',()=>{if(sv<FILM&&TALL===screen.orientation.type.startsWith('landscape'))location.reload()}); // turned sideways during the serve: get the other film
 
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
 function edges(c){const u=c.userData,xs=[],ys=[];for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const p=c.localToWorld(V(a*u.w/2,b*u.h/2,0)).project(cam);xs.push((p.x+1)/2*innerWidth);ys.push((1-p.y)/2*innerHeight)}return[Math.max(0,Math.min(...xs)),Math.max(0,Math.min(...ys)),Math.min(innerWidth,Math.max(...xs)),Math.min(innerHeight,Math.max(...ys))]}
