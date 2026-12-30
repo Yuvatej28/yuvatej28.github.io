@@ -521,7 +521,7 @@ const open={
    left=left.filter(q=>Math.hypot(q[0]-x,q[1]-y)>38);n++;s.textContent=left.length<dots.length*.06?`Gone in ${n} bites.`:n===1?'1 bite':n+' bites'};
  },
  pile(d){ // a stack of everybody. Pictures load as you get to them
-  const F=d.pics||['pile3','pile1','pile2','more2','pile4','more1','more15','pile5','more6','more5','more16','more18','more8','more3','more13','more9','more14','more17'],h=el('div','heap');stage.append(h);let k=0;const S=[];
+  const F=d.pics||['pile3','pile1','more2','pile4','more1','more15','pile5','more6','more5','more16','more18','more8','more3','more13','more9','more14','more17'],h=el('div','heap');stage.append(h);let k=0;const S=[];
   const card=i=>{const b=el('button'),m=new Image();m.src=big(F[i%F.length]);m.alt='Photo '+(i%F.length+1)+' of '+F.length;b.append(m);b.setAttribute('aria-label',m.alt+'. Next photo');b.onclick=()=>next(b);h.prepend(b);return{b,i}};
   const lay=()=>S.forEach(({b,i},j)=>{b.style.zIndex=10-j;b.style.transform=`rotate(${((i*47)%11)-5}deg) translate(${((i*31)%17)-8}px,${j*3}px)`;b.tabIndex=j?-1:0});
   const r=row(),s=el('p');r.append(s);const note=()=>s.textContent=`${k%F.length+1} of ${F.length}`;
@@ -918,7 +918,7 @@ $('again').onclick=()=>{mail.sent=false;$('letter').classList.remove('sent');say
 /* the blue wall: my photos land on it one after another as you walk up. Click one to see it big */
 const PINS=[ // photo, big version, x, y, width, tilt
  ['t_k','more12',-3.45,2.95,1.75,-4],['t_a','more2',3.35,3.05,1.95,3],['more14','more14',-1.55,3.12,1.65,3],['t_n','pile3',1.45,3.05,1.75,-3],['t_b','more5',-3.42,1.35,1.80,4],['t_g','more15',3.42,1.55,1.80,-4],
- ['more6','more6',0,2.42,1.72,2],['t_h','pile5',-3.30,-.10,1.80,-3],['more3','more3',2.98,-.02,1.42,4],['t_d','more7',-2.72,-1.45,1.40,5],['t_e','pile2',3.30,-1.40,1.95,-4],['t_o','more4',-3.85,-1.62,1.15,-6],
+ ['more6','more6',0,2.42,1.72,2],['t_h','pile5',-3.30,-.10,1.80,-3],['more3','more3',2.98,-.02,1.42,4],['t_d','more7',-2.72,-1.45,1.40,5],['t_e','pile1',3.30,-1.40,1.95,-4],['t_o','more4',-3.85,-1.62,1.15,-6],
  ['t_l','more16',-2.55,2.10,1.10,7],['t_m','more19',2.50,2.02,1.12,-6],['t_f','pile4',3.80,.55,1.12,6],['more11','more11',-2.42,.55,1.15,-5],['more10','more10',2.42,-.95,.95,5]];
 const pins=[];
 async function hang(){
